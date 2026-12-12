@@ -986,8 +986,9 @@ export class Logger {
     // Italic: *text* (avoid matching **bold**)
     out = out.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, (_, m: string) => styles.italic(m))
 
-    // Italic with underscores: _text_
-    out = out.replace(/(?<!_)_([^_]+)_(?!_)/g, (_, m: string) => styles.italic(m))
+    // Italic with underscores: _text_ (require word boundaries so snake_case
+    // identifiers like HCLOUD_TOKEN or ~/.ssh/id_ed25519.pub stay intact)
+    out = out.replace(/(?<![\w/])_([^_]+)_(?!\w)/g, (_, m: string) => styles.italic(m))
 
     // Strikethrough: ~text~
     out = out.replace(/~([^~]+)~/g, (_, m: string) => styles.strikethrough(m))
