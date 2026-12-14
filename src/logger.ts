@@ -1100,7 +1100,7 @@ export class Logger {
             message: styles.gray(baseConsoleText),
             level,
           })
-          console.error(consoleMessage)
+          console.log(consoleMessage)
           break
         case 'info':
           consoleMessage = this.formatConsoleMessage({
@@ -1110,7 +1110,7 @@ export class Logger {
             message: baseConsoleText,
             level,
           })
-          console.warn(consoleMessage)
+          console.log(consoleMessage)
           break
         case 'success':
           consoleMessage = this.formatConsoleMessage({
@@ -1120,7 +1120,7 @@ export class Logger {
             message: styles.green(baseConsoleText),
             level,
           })
-          console.error(consoleMessage)
+          console.log(consoleMessage)
           break
         case 'warning':
           consoleMessage = this.formatConsoleMessage({
@@ -1159,10 +1159,11 @@ export class Logger {
       }
     }
     else if (!isBrowserProcess()) {
-      // Simple console output without styling
-      console.error(`${fileTime} ${this.environment}.${level.toUpperCase()}: ${formattedMessage}`)
+      // Preserve the level's stream when styling is disabled or output is piped.
+      const write = level === 'warning' || level === 'error' ? console.error : console.log
+      write(`${fileTime} ${this.environment}.${level.toUpperCase()}: ${formattedMessage}`)
       if (errorStack) {
-        console.error(errorStack)
+        write(errorStack)
       }
     }
 

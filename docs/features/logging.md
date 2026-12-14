@@ -16,6 +16,11 @@ ts-logs supports five log levels, each with a distinct purpose and visual stylin
 
 Each level can be enabled or disabled independently through configuration, allowing you to control the verbosity of your logs.
 
+In server environments, `debug`, `info`, and `success` write to stdout;
+`warning` and `error` write to stderr. Error stack traces stay on stderr.
+This split applies to both styled terminal output and plain redirected output,
+so `command > output.log 2> errors.log` captures the two streams separately.
+
 ## Basic Usage
 
 ```ts
